@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Athena Williams — Graphic Designer & Digital Artist</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void:    '#080808',
+            surface: '#111111',
+            card:    '#161616',
+            crimson: '#C8102E',
+            hot:     '#FF2244',
+            snow:    '#F5F5F5',
+            muted:   '#888888',
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            inter:  ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-void text-snow font-inter overflow-x-hidden">
+
+  <!-- ═══════════ NAV ═══════════ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-[5vw] py-5 border-b border-crimson/15 transition-all duration-300">
+    <a href="#" class="font-cinzel font-bold tracking-[.18em] text-snow text-[1.05rem]">
+      ATHENA<span class="text-crimson">.</span>
+    </a>
+
+    <!-- Desktop Links -->
+    <ul class="hidden md:flex items-center gap-10 list-none">
+      <li><a href="#about"        class="nav-link text-muted hover:text-snow text-[.75rem] tracking-[.12em] uppercase font-medium transition-colors duration-200">About</a></li>
+      <li><a href="#portfolio"    class="nav-link text-muted hover:text-snow text-[.75rem] tracking-[.12em] uppercase font-medium transition-colors duration-200">Portfolio</a></li>
+      <li><a href="#contact" class="bg-crimson hover:bg-hot text-white text-[.75rem] tracking-[.14em] uppercase font-semibold px-5 py-2 rounded-sm transition-all duration-200 hover:-translate-y-0.5">Hire Me</a></li>
+    </ul>
+
+    <!-- Burger Button -->
+    <button id="burger" class="md:hidden flex flex-col gap-[5px] cursor-pointer" aria-label="Menu">
+      <span class="burger-line block w-[22px] h-[2px] bg-snow transition-all duration-300"></span>
+      <span class="burger-line block w-[22px] h-[2px] bg-snow transition-all duration-300"></span>
+      <span class="burger-line block w-[22px] h-[2px] bg-snow transition-all duration-300"></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu-closed fixed top-[64px] left-0 right-0 z-40 flex flex-col gap-6 px-8 py-8 md:hidden">
+    <a href="#about"        class="text-muted text-sm tracking-widest uppercase hover:text-snow transition-colors">About</a>
+    <a href="#portfolio"    class="text-muted text-sm tracking-widest uppercase hover:text-snow transition-colors">Portfolio</a>
+    <a href="#contact"      class="bg-crimson text-white text-sm tracking-widest uppercase text-center py-2.5 rounded-sm">Hire Me</a>
+  </div>
+
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section id="hero" class="relative min-h-screen flex items-center px-[5vw] pt-32 pb-16 overflow-hidden">
+    <div class="hero-bg absolute inset-0"></div>
+    <div class="grid-bg absolute inset-0"></div>
+
+    <div class="relative z-10 max-w-[1200px] mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Text -->
+      <div class="order-2 lg:order-1 text-center lg:text-left">
+        <div class="hero-el inline-flex items-center gap-3 text-crimson text-[.72rem] tracking-[.22em] uppercase font-semibold mb-6">
+          <span class="block w-7 h-px bg-crimson"></span>Available for Projects
+        </div>
+        <h1 class="hero-el font-cinzel font-bold leading-[1.1] mb-5 text-[clamp(2rem,4.5vw,3.6rem)]">
+          Bringing <em class="not-italic text-crimson">Ideas</em><br>to Life Through<br>Design
+        </h1>
+        <p class="hero-el text-muted text-[.88rem] tracking-[.06em] mb-10">
+          Graphic Designer <span class="mx-2 text-snow/30">|</span> Character Artist <span class="mx-2 text-snow/30">|</span> Brand Creator
+        </p>
+        <div class="hero-el flex flex-wrap gap-4 justify-center lg:justify-start">
+          <a href="#portfolio" class="btn-primary inline-flex items-center gap-2 bg-crimson text-white px-8 py-3.5 rounded-sm text-[.8rem] tracking-[.14em] uppercase font-semibold transition-all duration-200">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            View Portfolio
+          </a>
+          <a href="#contact" class="btn-outline inline-flex items-center gap-2 border border-white/20 text-snow px-8 py-3.5 rounded-sm text-[.8rem] tracking-[.14em] uppercase font-medium transition-all duration-200">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Let's Talk
+          </a>
+        </div>
+        <div class="hero-el flex gap-10 mt-10 pt-8 border-t border-white/7 justify-center lg:justify-start">
+          <div>
+            <div class="font-cinzel text-[1.8rem] font-bold leading-none">5<span class="text-crimson">+</span></div>
+            <div class="text-[.7rem] tracking-[.14em] uppercase text-muted mt-1">Years Exp.</div>
+          </div>
+          <div>
+            <div class="font-cinzel text-[1.8rem] font-bold leading-none">120<span class="text-crimson">+</span></div>
+            <div class="text-[.7rem] tracking-[.14em] uppercase text-muted mt-1">Projects Done</div>
+          </div>
+          <div>
+            <div class="font-cinzel text-[1.8rem] font-bold leading-none">98<span class="text-crimson">%</span></div>
+            <div class="text-[.7rem] tracking-[.14em] uppercase text-muted mt-1">Happy Clients</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avatar -->
+      <div class="order-1 lg:order-2 flex items-center justify-center">
+        <div class="avatar-wrap relative flex items-center justify-center">
+          <!-- Rings -->
+          <div class="ring ring-1 absolute inset-0 rounded-full border border-crimson/30"></div>
+          <div class="ring ring-2 absolute inset-3 rounded-full border border-crimson/15"></div>
+          <div class="ring ring-3 absolute inset-6 rounded-full border border-white/5"></div>
+          <!-- Ring ticks -->
+          <div class="ring-ticks absolute inset-0 rounded-full">
+            <div class="absolute top-1/2 left-[-2px] w-2 h-[2px] bg-crimson -translate-y-1/2"></div>
+            <div class="absolute left-1/2 top-[-2px] h-2 w-[2px] bg-crimson -translate-x-1/2"></div>
+          </div>
+          <!-- Glow -->
+          <div class="avatar-glow absolute w-[65%] aspect-square rounded-full"></div>
+          <!-- Corner brackets -->
+          <div class="corner corner-tl absolute top-[8%] left-[8%] w-4 h-4 border-l-2 border-t-2 border-crimson"></div>
+          <div class="corner corner-tr absolute top-[8%] right-[8%] w-4 h-4 border-r-2 border-t-2 border-crimson"></div>
+          <div class="corner corner-bl absolute bottom-[8%] left-[8%] w-4 h-4 border-l-2 border-b-2 border-crimson"></div>
+          <div class="corner corner-br absolute bottom-[8%] right-[8%] w-4 h-4 border-r-2 border-b-2 border-crimson"></div>
+          <!-- Floating badges -->
+          <div class="badge badge-1 absolute bottom-[18%] left-0 z-10 glass border border-crimson/30 rounded-md px-3.5 py-2 text-[.7rem] tracking-[.08em] whitespace-nowrap">
+            <span class="badge-dot inline-block w-1.5 h-1.5 rounded-full bg-crimson mr-1.5"></span>Open to Work
+          </div>
+          <div class="badge badge-2 absolute top-[18%] right-0 z-10 glass border border-crimson/30 rounded-md px-3.5 py-2 text-[.7rem] tracking-[.08em] whitespace-nowrap">
+            ✦ Anime Art Specialist
+          </div>
+          <!-- Avatar Image Circle -->
+          <div class="avatar-circle relative z-[2] w-[58%] aspect-square rounded-full overflow-hidden border-2 border-crimson/50 bg-card">
+            <img src="/Portfolio/Images/Athena Pfp.jpeg" alt="Athena Williams" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════ ABOUT ═══════════  -->
+  <section id="about" class="py-24 px-[5vw] bg-surface">
+    <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-22 items-center">
+
+      <!-- Image -->
+      <div class="reveal relative max-w-[380px] mx-auto w-full">
+        <div class="about-img w-full aspect-square rounded-sm overflow-hidden border border-crimson/20 bg-card flex items-center justify-center">
+          <img src="/Portfolio/Images/Athena Pfp.jpeg" alt="About Athena" class="w-full h-full object-cover" />
+        </div>
+        <div class="absolute -bottom-4 -right-4 bg-crimson px-5 py-4 rounded-sm text-center">
+          <strong class="block font-cinzel text-[1.6rem] font-bold leading-none">5+</strong>
+          <span class="text-[.65rem] tracking-[.15em] uppercase opacity-85">Years of Art</span>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="reveal delay-100">
+        <div class="section-label inline-flex items-center gap-2 text-crimson text-[.7rem] tracking-[.22em] uppercase font-semibold mb-3">
+          <span class="block w-5 h-px bg-crimson"></span>About Me
+        </div>
+        <h2 class="font-cinzel font-bold text-[clamp(1.6rem,3.5vw,2.6rem)] leading-[1.15] mb-6">
+          The Artist Behind<br>the Canvas
+        </h2>
+        <p class="text-snow/65 text-[.88rem] leading-[1.95] mb-5">
+          Hi, I'm Athena — a graphic designer and digital artist with a deep passion for anime-inspired aesthetics and modern visual storytelling. I bring characters to life, craft bold brand identities, and design visuals that stop people mid-scroll.
+        </p>
+        <p class="text-snow/65 text-[.88rem] leading-[1.95] mb-8">
+          My work lives at the intersection of Japanese illustration culture and contemporary design. Whether it's a character sheet, a full brand system, or a striking social media campaign — I pour creativity into every pixel.
+        </p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="skill-pill flex items-center gap-2 text-[.75rem] text-snow/70 px-3 py-2.5 border border-crimson/15 rounded-sm">Character Design</div>
+          <div class="skill-pill flex items-center gap-2 text-[.75rem] text-snow/70 px-3 py-2.5 border border-crimson/15 rounded-sm">Brand Identity</div>
+          <div class="skill-pill flex items-center gap-2 text-[.75rem] text-snow/70 px-3 py-2.5 border border-crimson/15 rounded-sm">2D Illustration</div>
+          <div class="skill-pill flex items-center gap-2 text-[.75rem] text-snow/70 px-3 py-2.5 border border-crimson/15 rounded-sm">Adobe Illustrator</div>
+          <div class="skill-pill flex items-center gap-2 text-[.75rem] text-snow/70 px-3 py-2.5 border border-crimson/15 rounded-sm">Procreate</div>
+          <div class="skill-pill flex items-center gap-2 text-[.75rem] text-snow/70 px-3 py-2.5 border border-crimson/15 rounded-sm">Photoshop</div>
+          <div class="skill-pill flex items-center gap-2 text-[.75rem] text-snow/70 px-3 py-2.5 border border-crimson/15 rounded-sm">Social Media Kits</div>
+          <div class="skill-pill flex items-center gap-2 text-[.75rem] text-snow/70 px-3 py-2.5 border border-crimson/15 rounded-sm">Poster Design</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════ PORTFOLIO ═══════════ -->
+  <section id="portfolio" class="py-24 px-[5vw] bg-void">
+    <div class="max-w-[1200px] mx-auto">
+
+      <div class="reveal mb-10">
+        <div class="section-label inline-flex items-center gap-2 text-crimson text-[.7rem] tracking-[.22em] uppercase font-semibold mb-2">
+          <span class="block w-5 h-px bg-crimson"></span>My Work
+        </div>
+        <h2 class="font-cinzel font-bold text-[clamp(1.6rem,3.5vw,2.6rem)] leading-[1.15] mb-2">Selected Projects</h2>
+        <p class="text-muted text-[.9rem] max-w-lg leading-[1.8]">A curated collection spanning character design, branding, illustration, and beyond.</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap gap-2 mb-10 reveal delay-100">
+        <button class="cat-tab active-tab" data-cat="all">All Work</button>
+        <button class="cat-tab" data-cat="character">Character Arts </button>
+        <!-- <button class="cat-tab" data-cat="illustration">2D Illustrations</button> -->
+        <button class="cat-tab" data-cat="social">Design Arts </button>
+        <!-- <button class="cat-tab" data-cat="branding">Branding</button> -->
+        <button class="cat-tab" data-cat="pfp">Pfps</button>
+        <button class="cat-tab" data-cat="custom">Custom Artwork</button>
+      </div>
+
+      <!-- ════════ PORTFOLIO GRID ════════ -->
+      <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        <!-- ── CARD 1 — Jungle Dino Beast ── -->
+        <div class="port-card col-span-1 sm:col-span-2 bg-card border border-white/5 rounded-sm overflow-hidden" data-cat="character">
+          <div class="port-thumb relative overflow-hidden" style="aspect-ratio:16/7">
+            <div class="port-img w-full h-full flex items-center justify-center bg-[#0d0808]">
+              <img src="/Portfolio/Images/Jungle Dino Beast.jpeg" alt="Forge of Stars — cosmic blacksmith" class="w-full h-full object-cover" />
+            </div>
+            <div class="port-overlay absolute inset-0 opacity-0 flex items-end p-5 transition-opacity duration-300">
+              <a href="#contact" class="inline-flex items-center gap-2 bg-crimson text-white px-4 py-2 rounded-sm text-[.7rem] tracking-[.1em] uppercase font-semibold">↗ View Project</a>
+            </div>
+          </div>
+          <div class="px-8 py-3.5">
+            <div class="text-crimson text-[.62rem] tracking-[.18em] uppercase mb-1">Character Art </div>
+            <div class="font-cinzel text-[.88rem] font-semibold">Forge of Stars — Cosmic Blacksmith</div>
+            <span class="inline-block mt-2 text-[.6rem] tracking-[.08em] px-2 py-1 border border-crimson/20 rounded-sm text-muted">Digital Painting</span>
+          </div>
+        </div>
+
+        <!-- ── CARD 2 — Tentacle Demon Elf ── -->
+        <div class="port-card bg-card border border-white/5 rounded-sm overflow-hidden" data-cat="character">
+          <div class="port-thumb relative overflow-hidden" style="aspect-ratio:4/3">
+            <div class="port-img w-full h-full flex items-center justify-center bg-[#0a0812]">
+              <img src="/Portfolio/Images/Tentacle Demon Elf.jpeg" alt="Voidwing — tentacle demon elf" class="w-full h-full object-cover" />
+            </div>
+            <div class="port-overlay absolute inset-0 opacity-0 flex items-end p-4 transition-opacity duration-300">
+              <a href="#contact" class="inline-flex items-center gap-2 bg-crimson text-white px-4 py-2 rounded-sm text-[.7rem] tracking-[.1em] uppercase font-semibold">↗ View Project</a>
+            </div>
+          </div>
+          <div class="px-4 py-3.5">
+            <div class="text-crimson text-[.62rem] tracking-[.18em] uppercase mb-1">Character Art</div>
+            <div class="font-cinzel text-[.88rem] font-semibold">Voidwing — Tentacle Demon Elf</div>
+            <span class="inline-block mt-2 text-[.6rem] tracking-[.08em] px-2 py-1 border border-crimson/20 rounded-sm text-muted">OC Design</span>
+          </div>
+        </div>
+
+        <!-- ── CARD 3 — Cosmic Blacksmith ── -->
+        <div class="port-card bg-card border border-white/5 rounded-sm overflow-hidden" data-cat="character">
+          <div class="port-thumb relative overflow-hidden" style="aspect-ratio:4/3">
+            <div class="port-img w-full h-full flex items-center justify-center bg-[#0d0808]">
+              <img src="/Portfolio/Images/Cosmic Blacksmith .jpeg" alt="Thornhide — armored beast in jungle" class="w-full h-full object-cover" />
+            </div>
+            <div class="port-overlay absolute inset-0 opacity-0 flex items-end p-4 transition-opacity duration-300">
+              <a href="#contact" class="inline-flex items-center gap-2 bg-crimson text-white px-4 py-2 rounded-sm text-[.7rem] tracking-[.1em] uppercase font-semibold">↗ View Project</a>
+            </div>
+          </div>
+          <div class="px-4 py-3.5">
+            <div class="text-crimson text-[.62rem] tracking-[.18em] uppercase mb-1">Character Art</div>
+            <div class="font-cinzel text-[.88rem] font-semibold">Thornhide — Jungle Beast</div>
+            <span class="inline-block mt-2 text-[.6rem] tracking-[.08em] px-2 py-1 border border-crimson/20 rounded-sm text-muted">Full Character Sheet</span>
+          </div>
+        </div>
+
+        <!-- ── CARD 4 — Dragon Warrior ── -->
+        <div class="port-card bg-card border border-white/5 rounded-sm overflow-hidden" data-cat="pfp">
+          <div class="port-thumb relative overflow-hidden" style="aspect-ratio:4/3">
+            <div class="port-img w-full h-full flex items-center justify-center bg-[#0a0808]">
+              <img src="/Portfolio/Images/Dragon Warrior.jpeg" alt="The Lanternbearer — dragon warrior" class="w-full h-full object-cover" />
+            </div>
+            <div class="port-overlay absolute inset-0 opacity-0 flex items-end p-4 transition-opacity duration-300">
+              <a href="#contact" class="inline-flex items-center gap-2 bg-crimson text-white px-4 py-2 rounded-sm text-[.7rem] tracking-[.1em] uppercase font-semibold">↗ View Project</a>
+            </div>
+          </div>
+          <div class="px-4 py-3.5">
+            <div class="text-crimson text-[.62rem] tracking-[.18em] uppercase mb-1">Pfp</div>
+            <div class="font-cinzel text-[.88rem] font-semibold">The Lanternbearer — Dragon Warrior</div>
+            <span class="inline-block mt-2 text-[.6rem] tracking-[.08em] px-2 py-1 border border-crimson/20 rounded-sm text-muted">Character PFP</span>
+          </div>
+        </div>
+
+        <!-- ── CARD 5 — Skull Jacket PFP ── -->
+        <div class="port-card bg-card border border-white/5 rounded-sm overflow-hidden" data-cat="pfp">
+          <div class="port-thumb relative overflow-hidden" style="aspect-ratio:4/3">
+            <div class="port-img w-full h-full flex items-center justify-center bg-[#080808]">
+              <img src="/Portfolio/Images/Skull Jacket PFP.jpeg" alt="Bone Hood — skull jacket character" class="w-full h-full object-cover" />
+            </div>
+            <div class="port-overlay absolute inset-0 opacity-0 flex items-end p-4 transition-opacity duration-300">
+              <a href="#contact" class="inline-flex items-center gap-2 bg-crimson text-white px-4 py-2 rounded-sm text-[.7rem] tracking-[.1em] uppercase font-semibold">↗ View Project</a>
+            </div>
+          </div>
+          <div class="px-4 py-3.5">
+            <div class="text-crimson text-[.62rem] tracking-[.18em] uppercase mb-1">Pfp</div>
+            <div class="font-cinzel text-[.88rem] font-semibold">Bone Hood — Skull Jacket PFP</div>
+            <span class="inline-block mt-2 text-[.6rem] tracking-[.08em] px-2 py-1 border border-crimson/20 rounded-sm text-muted">Line Art</span>
+          </div>
+        </div>
+
+        <!-- ── CARD 6 — Jett Pet Portrait ── -->
+        <div class="port-card bg-card border border-white/5 rounded-sm overflow-hidden" data-cat="custom">
+          <div class="port-thumb relative overflow-hidden" style="aspect-ratio:4/3">
+            <div class="port-img w-full h-full flex items-center justify-center bg-[#0a0c08]">
+              <img src="/Portfolio/Images/Jett Pet Portrait .jpeg" alt="Jett — black labrador pet portrait" class="w-full h-full object-cover" />
+            </div>
+            <div class="port-overlay absolute inset-0 opacity-0 flex items-end p-4 transition-opacity duration-300">
+              <a href="#contact" class="inline-flex items-center gap-2 bg-crimson text-white px-4 py-2 rounded-sm text-[.7rem] tracking-[.1em] uppercase font-semibold">↗ View Project</a>
+            </div>
+          </div>
+          <div class="px-4 py-3.5">
+            <div class="text-crimson text-[.62rem] tracking-[.18em] uppercase mb-1">Custom Artwork</div>
+            <div class="font-cinzel text-[.88rem] font-semibold">Jett — Pet Portrait</div>
+            <span class="inline-block mt-2 text-[.6rem] tracking-[.08em] px-2 py-1 border border-crimson/20 rounded-sm text-muted">Commission</span>
+          </div>
+        </div>
+
+        <!-- ── CARD 7 — San Mononoke Fan Art ── -->
+        <div class="port-card bg-card border border-white/5 rounded-sm overflow-hidden" data-cat="custom">
+          <div class="port-thumb relative overflow-hidden" style="aspect-ratio:4/3">
+            <div class="port-img w-full h-full flex items-center justify-center bg-[#08080a]">
+              <img src="/Portfolio/Images/San Mononoke Fan Art.jpeg" alt="Wolf Daughter — Princess Mononoke fan art" class="w-full h-full object-cover" />
+            </div>
+            <div class="port-overlay absolute inset-0 opacity-0 flex items-end p-4 transition-opacity duration-300">
+              <a href="#contact" class="inline-flex items-center gap-2 bg-crimson text-white px-4 py-2 rounded-sm text-[.7rem] tracking-[.1em] uppercase font-semibold">↗ View Project</a>
+            </div>
+          </div>
+          <div class="px-4 py-3.5">
+            <div class="text-crimson text-[.62rem] tracking-[.18em] uppercase mb-1">Fan Art</div>
+            <div class="font-cinzel text-[.88rem] font-semibold">Wolf Daughter — Fan Art</div>
+            <span class="inline-block mt-2 text-[.6rem] tracking-[.08em] px-2 py-1 border border-crimson/20 rounded-sm text-muted">Digital Fan Art</span>
+          </div>
+        </div>
+
+        <!-- ── CARD 8 — Fleur-de-lis Icon Set ── -->
+        <div class="port-card bg-card border border-white/5 rounded-sm overflow-hidden" data-cat="social">
+          <div class="port-thumb relative overflow-hidden" style="aspect-ratio:4/3">
+            <div class="port-img w-full h-full flex items-center justify-center bg-[#0e0e0e]">
+              <img src="/Portfolio/Images/Fleur-de-lis Icon .jpeg" alt="House Sigils — fleur-de-lis icon set" class="w-full h-full object-cover" />
+            </div>
+            <div class="port-overlay absolute inset-0 opacity-0 flex items-end p-4 transition-opacity duration-300">
+              <a href="#contact" class="inline-flex items-center gap-2 bg-crimson text-white px-4 py-2 rounded-sm text-[.7rem] tracking-[.1em] uppercase font-semibold">↗ View Project</a>
+            </div>
+          </div>
+          <div class="px-4 py-3.5">
+            <div class="text-crimson text-[.62rem] tracking-[.18em] uppercase mb-1">Design art</div>
+            <div class="font-cinzel text-[.88rem] font-semibold">House Sigils — Icon Set</div>
+            <span class="inline-block mt-2 text-[.6rem] tracking-[.08em] px-2 py-1 border border-crimson/20 rounded-sm text-muted">Vector Icons</span>
+          </div>
+        </div>
+
+        <!-- ── CARD 9 — Fantasy World Map (large) ── -->
+        <div class="port-card col-span-1 sm:col-span-2 bg-card border border-white/5 rounded-sm overflow-hidden" data-cat="custom">
+          <div class="port-thumb relative overflow-hidden" style="aspect-ratio:16/7">
+            <div class="port-img w-full h-full flex items-center justify-center bg-[#05060a]">
+              <img src="/Portfolio/Images/Fantasy World Map .jpeg" alt="The Hollow Coast — fantasy world map" class="w-full h-full object-cover" />
+            </div>
+            <div class="port-overlay absolute inset-0 opacity-0 flex items-end p-5 transition-opacity duration-300">
+              <a href="#contact" class="inline-flex items-center gap-2 bg-crimson text-white px-4 py-2 rounded-sm text-[.7rem] tracking-[.1em] uppercase font-semibold">↗ View Project</a>
+            </div>
+          </div>
+          <div class="px-8 py-3.5">
+            <div class="text-crimson text-[.62rem] tracking-[.18em] uppercase mb-1">Custom Artwork</div>
+            <div class="font-cinzel text-[.88rem] font-semibold">The Hollow Coast — Fantasy World Map</div>
+            <span class="inline-block mt-2 text-[.6rem] tracking-[.08em] px-2 py-1 border border-crimson/20 rounded-sm text-muted">Worldbuilding Map</span>
+          </div>
+        </div>
+
+      </div><!-- end portfolioGrid -->
+    </div>
+  </section>
+
+
+  <!-- ═══════════ CONTACT ═══════════  -->
+  <section id="contact" class="py-24 px-[5vw] bg-surface">
+    <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+
+      <!-- Info -->
+      <div class="reveal">
+        <div class="section-label inline-flex items-center gap-2 text-crimson text-[.7rem] tracking-[.22em] uppercase font-semibold mb-3">
+          <span class="block w-5 h-px bg-crimson"></span>Contact
+        </div>
+        <h2 class="font-cinzel font-bold text-[clamp(1.6rem,3.5vw,2.6rem)] leading-[1.15] mb-5">
+          Let's Create<br>Something Together
+        </h2>
+        <p class="text-muted text-[.88rem] leading-[1.85] mb-8">Have a project in mind? Fill in the form and I'll reply within 24 hours. Always excited to hear about new creative challenges.</p>
+        <div class="flex flex-col gap-3">
+          <a href="mailto:athenawilliiam56@gmail.com" class="contact-link flex items-center gap-4 text-snow text-[.83rem] px-5 py-4 border border-white/6 rounded-sm transition-all duration-200">
+            <div class="w-9 h-9 bg-crimson/10 rounded-md flex items-center justify-center flex-shrink-0">✉</div>
+            <div>
+              <div class="font-medium">Athenawilliam</div>
+              <div class="text-[.72rem] text-muted mt-0.5">Preferred contact method</div>
+            </div>
+          </a>
+          <a href="https://x.com/athenawilliiams" target="_blank" class="contact-link flex items-center gap-4 text-snow text-[.83rem] px-5 py-4 border border-white/6 rounded-sm transition-all duration-200">
+            <div class="w-9 h-9 bg-crimson/10 rounded-md flex items-center justify-center flex-shrink-0">📸</div>
+            <div>
+              <div class="font-medium">@athenawilliiams</div>
+              <div class="text-[.72rem] text-muted mt-0.5">Daily art + process posts</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="flex flex-col gap-4 reveal delay-100">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label class="form-label text-[.7rem] tracking-[.12em] uppercase text-muted font-medium">Your Name</label>
+            <input id="f-name" type="text" placeholder="Jane Smith" class="form-input rounded-sm px-4 py-3 text-[.85rem]" />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="form-label text-[.7rem] tracking-[.12em] uppercase text-muted font-medium">Email Address</label>
+            <input id="f-email" type="email" placeholder="jane@example.com" class="form-input rounded-sm px-4 py-3 text-[.85rem]" />
+          </div>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label class="form-label text-[.7rem] tracking-[.12em] uppercase text-muted font-medium">Service Type</label>
+          <select id="f-service" class="form-input rounded-sm px-4 py-3 text-[.85rem]">
+            <option value="">Select a service...</option>
+            <option>Character Design</option>
+            <option>2D Illustration</option>
+            <option>Social Media Design</option>
+            <option>Brand Identity</option>
+            <option>Poster & Print</option>
+            <option>Custom Commission</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label class="form-label text-[.7rem] tracking-[.12em] uppercase text-muted font-medium">Project Details</label>
+          <textarea id="f-msg" rows="5" placeholder="Tell me about your project, style references, timeline, and budget..." class="form-input rounded-sm px-4 py-3 text-[.85rem] resize-y"></textarea>
+        </div>
+        <button id="submitBtn" class="btn-primary self-start inline-flex items-center gap-2 bg-crimson text-white px-9 py-3.5 rounded-sm text-[.8rem] tracking-[.14em] uppercase font-semibold transition-all duration-200 border-0 cursor-pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Send Message
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="bg-void border-t border-white/5 py-10 px-[5vw]">
+    <div class="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-4">
+      <a href="#" class="font-cinzel font-bold tracking-[.18em] text-snow text-[.9rem]">ATHENA<span class="text-crimson">.</span></a>
+      <p class="text-[.72rem] text-muted tracking-[.06em]">© 2026 Athena Williams. All rights reserved.</p>
+      <div class="flex gap-2">
+        <!-- <a href="#" class="social-btn w-9 h-9 border border-white/10 rounded-sm flex items-center justify-center text-muted text-[.85rem] transition-all duration-200">ig</a> -->
+        <!-- <a href="#" class="social-btn w-9 h-9 border border-white/10 rounded-sm flex items-center justify-center text-muted text-[.85rem] transition-all duration-200">be</a> -->
+        <a href="https://x.com/athenawilliiams" class="social-btn w-9 h-9 border border-white/10 rounded-sm flex items-center justify-center text-muted text-[.85rem] transition-all duration-200">𝕏</a>
+        <a href="#" class="social-btn w-9 h-9 border border-white/10 rounded-sm flex items-center justify-center text-muted text-[.85rem] transition-all duration-200">☕</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast fixed bottom-8 right-8 z-50 bg-crimson text-white px-6 py-3.5 rounded-sm text-[.82rem] font-medium tracking-[.05em] shadow-[0_8px_28px_rgba(0,0,0,.4)]">
+    ✓ Message sent! I'll reply within 24 hours.
+  </div>
+  <!-- Portfolio Lightbox -->
+<div id="portfolioLightbox">
+  <button id="lightboxClose" aria-label="Close">&times;</button>
+  <img id="lightboxImg" src="" alt="" />
+</div>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+
+</body>
+</html>

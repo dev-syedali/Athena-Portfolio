@@ -1,0 +1,397 @@
+/* ============================================
+   style.css — Athena Williams Portfolio
+   ============================================ */
+
+
+/* ─── SCROLLBAR ─────────────────────────────── */
+::selection          { background: #C8102E; color: #fff; }
+::-webkit-scrollbar  { width: 5px; }
+::-webkit-scrollbar-track { background: #080808; }
+::-webkit-scrollbar-thumb { background: #C8102E; border-radius: 3px; }
+
+
+/* ─── NAV ────────────────────────────────────── */
+#navbar {
+  background: rgba(8, 8, 8, 0.7);
+  backdrop-filter: blur(18px);
+}
+#navbar.scrolled {
+  background: rgba(8, 8, 8, 0.96);
+}
+
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #C8102E;
+  transition: width 0.25s;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ─── Mobile Menu — smooth slide + burger morph ─── */
+#mobileMenu {
+  background: rgba(8, 8, 8, 0.98);
+  backdrop-filter: blur(20px);
+  max-height: 0;
+  overflow: hidden;
+  padding-top: 0;
+  padding-bottom: 0;
+  display: flex;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+}
+#mobileMenu.mobile-menu-open {
+  max-height: 400px;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+#mobileMenu.mobile-menu-closed {
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Burger → X animation */
+#burger {
+  position: relative;
+  z-index: 60;
+}
+#burger .burger-line:nth-child(1) {
+  transform-origin: center;
+}
+#burger .burger-line:nth-child(2) {
+  transition: opacity 0.25s ease;
+}
+#burger .burger-line:nth-child(3) {
+  transform-origin: center;
+}
+#burger.burger-open .burger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+#burger.burger-open .burger-line:nth-child(2) {
+  opacity: 0;
+}
+#burger.burger-open .burger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* ─── HERO BACKGROUNDS ────────────────────────── */
+.hero-bg {
+  background:
+    radial-gradient(ellipse 70% 80% at 70% 50%, rgba(200, 16, 46, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(200, 16, 46, 0.05) 0%, transparent 60%);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(200, 16, 46, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200, 16, 46, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+
+
+/* ─── HERO ENTRANCE ANIMATIONS ────────────────── */
+.hero-el {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.hero-el.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.hero-el:nth-child(1) { transition-delay: 0.20s; }
+.hero-el:nth-child(2) { transition-delay: 0.33s; }
+.hero-el:nth-child(3) { transition-delay: 0.46s; }
+.hero-el:nth-child(4) { transition-delay: 0.59s; }
+.hero-el:nth-child(5) { transition-delay: 0.72s; }
+
+
+/* ─── AVATAR ─────────────────────────────────── */
+.avatar-wrap {
+  width: clamp(280px, 35vw, 420px);
+  aspect-ratio: 1;
+}
+
+/* Rings */
+.ring-1 { animation: spinCW 18s linear infinite; }
+.ring-2 { animation: spinCCW 28s linear infinite; }
+.ring-3 { animation: spinCW 40s linear infinite; }
+
+.ring-ticks {
+  animation: spinCW 18s linear infinite;
+}
+
+@keyframes spinCW  { to { transform: rotate(360deg); } }
+@keyframes spinCCW { to { transform: rotate(-360deg); } }
+
+/* Glow behind avatar */
+.avatar-glow {
+  background: radial-gradient(circle, rgba(200, 16, 46, 0.25) 0%, transparent 70%);
+  filter: blur(30px);
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.6; transform: scale(0.95); }
+  50%       { opacity: 1;   transform: scale(1.05); }
+}
+
+/* Avatar image circle */
+.avatar-circle {
+  box-shadow: 0 0 40px rgba(200, 16, 46, 0.3), inset 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Floating badges */
+.badge {
+  animation: floatY 4s ease-in-out infinite;
+}
+.badge-2 {
+  animation-delay: 1.5s;
+}
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-7px); }
+}
+
+.badge-dot {
+  animation: blinkDot 1.5s ease-in-out infinite;
+}
+@keyframes blinkDot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(22, 22, 22, 0.72);
+  backdrop-filter: blur(12px);
+}
+
+
+/* ─── SCROLL REVEAL ──────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
+
+
+/* ─── ABOUT ──────────────────────────────────── */
+.about-img {
+  border: 1px solid rgba(200, 16, 46, 0.2);
+}
+
+.skill-pill {
+  background: rgba(200, 16, 46, 0.07);
+}
+.skill-pill::before {
+  content: '▸';
+  color: #C8102E;
+  font-size: 0.6rem;
+}
+
+
+/* ─── PORTFOLIO ──────────────────────────────── */
+
+/* Filter Tabs */
+.cat-tab {
+  padding: 0.5rem 1.2rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #888888;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+.cat-tab:hover {
+  background: #C8102E;
+  border-color: #C8102E;
+  color: #fff;
+}
+.cat-tab.active-tab {
+  background: #C8102E;
+  border-color: #C8102E;
+  color: #fff;
+}
+
+/* Portfolio Card */
+.port-card {
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+.port-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(200, 16, 46, 0.4) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(200, 16, 46, 0.1);
+}
+
+/* Image zoom on hover */
+.port-img {
+  transition: transform 0.5s;
+}
+.port-card:hover .port-img {
+  transform: scale(1.04);
+}
+
+/* Overlay reveal on hover */
+.port-overlay {
+  background: linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, 0.85) 100%);
+}
+.port-card:hover .port-overlay {
+  opacity: 1 !important;
+}
+
+/* Card fade-up animation on filter */
+@keyframes fadeUpCard {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+/* ─── CONTACT ────────────────────────────────── */
+.contact-link {
+  background: rgba(255, 255, 255, 0.03);
+  text-decoration: none;
+}
+.contact-link:hover {
+  border-color: rgba(200, 16, 46, 0.3) !important;
+  background: rgba(200, 16, 46, 0.05);
+}
+
+/* Form inputs */
+.form-input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #F5F5F5;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.2s, background 0.2s;
+  width: 100%;
+}
+.form-input:focus {
+  border-color: #C8102E;
+  background: rgba(200, 16, 46, 0.04);
+}
+.form-input::placeholder {
+  color: #555;
+}
+select.form-input option {
+  background: #1a1a1a;
+}
+
+
+/* ─── BUTTONS ────────────────────────────────── */
+.btn-primary:hover {
+  background: #FF2244;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(200, 16, 46, 0.4);
+}
+.btn-outline:hover {
+  border-color: #C8102E;
+  background: rgba(200, 16, 46, 0.08);
+  transform: translateY(-2px);
+}
+
+
+/* ─── SOCIAL BUTTONS ─────────────────────────── */
+.social-btn:hover {
+  border-color: #C8102E;
+  color: #C8102E;
+  background: rgba(200, 16, 46, 0.08);
+}
+
+
+/* ─── TOAST ──────────────────────────────────── */
+.toast {
+  transform: translateY(80px);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  pointer-events: none;
+}
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+
+/* ─── RESPONSIVE ─────────────────────────────── */
+@media (max-width: 640px) {
+  .avatar-wrap {
+    width: clamp(240px, 75vw, 320px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* ─── Fix: "View Project" button text overflow on small cards ─── */
+.port-overlay a {
+  white-space: nowrap;
+  font-size: 0.65rem;
+  padding: 0.45rem 0.9rem;
+}
+
+@media (max-width: 480px) {
+  .port-overlay a {
+    font-size: 0.6rem;
+    padding: 0.4rem 0.75rem;
+    gap: 4px;
+  }
+}
+/* ─── Portfolio Lightbox ─── */
+#portfolioLightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(5, 5, 5, 0.94);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 6vw;
+}
+#portfolioLightbox.open {
+  display: flex;
+}
+#portfolioLightbox img {
+  max-width: 100%;
+  max-height: 85vh;
+  border-radius: 6px;
+  box-shadow: 0 30px 90px -20px rgba(0,0,0,0.7);
+}
+#lightboxClose {
+  position: absolute;
+  top: 24px;
+  right: 5vw;
+  font-size: 2.2rem;
+  color: #F5F5F5;
+  line-height: 1;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+#lightboxClose:hover {
+  color: #C8102E;
+}
